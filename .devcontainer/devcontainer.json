@@ -1,15 +1,11 @@
 {
   "name": "AutoAnalyst",
-  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
   "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+    "ghcr.io/devcontainers/features/docker-in-docker:2": { "moby": false }
   },
-  "postCreateCommand": "pip install -r requirements.txt",
   "forwardPorts": [8501],
   "portsAttributes": {
     "8501": { "label": "AutoAnalyst app", "onAutoForward": "openPreview" }
-  },
-  "customizations": {
-    "vscode": { "extensions": ["ms-python.python"] }
   }
 }
