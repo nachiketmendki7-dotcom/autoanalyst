@@ -1,7 +1,7 @@
 # AutoAnalyst settings. Change things here, not in the code.
 
 # Which LLM to use: one of the profiles under `models`.
-active_model: gemini-flash
+active_model: gemini-flash-lite
 
 # Every provider below accepts the same "OpenAI-compatible" API, so swapping
 # the model is just changing `active_model` (or `--model` on the command line).
