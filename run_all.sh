@@ -14,8 +14,11 @@ echo "== 1/4 Installing libraries =="
 pip install -q -r requirements.txt
 
 echo "== 2/4 Building the Docker sandbox image =="
-# --network host: lets the BUILD download the libraries (running code still gets no network)
-docker build --network host --progress=plain -t autoanalyst-sandbox:latest sandbox/
+# Download the pinned libraries here first (for Python 3.12 on Linux), then build
+# the image from those files offline. The build itself needs no internet.
+pip download -q -r sandbox/requirements.txt -d sandbox/wheels \
+    --only-binary=:all: --platform manylinux2014_x86_64 --python-version 3.12 --implementation cp
+docker build --progress=plain -t autoanalyst-sandbox:latest sandbox/
 
 echo "== 3/4 Running the tests =="
 python -m pytest -q

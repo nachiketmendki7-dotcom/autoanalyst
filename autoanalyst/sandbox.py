@@ -25,7 +25,6 @@ import uuid
 from dataclasses import dataclass
 from pathlib import Path
 
-from .config import PROJECT_ROOT
 
 KEEP_CHARS = 20_000  # how much of stdout/stderr we keep per run
 
@@ -60,7 +59,7 @@ class DockerSandbox:
         self.image = sandbox_cfg["image"]
 
     # ------------------------------------------------------------------
-    def check_ready(self, build_if_missing=True):
+    def check_ready(self):
         """Make sure Docker is running and the sandbox image exists."""
         try:
             subprocess.run(["docker", "version"], capture_output=True, check=True, timeout=30)
@@ -71,13 +70,8 @@ class DockerSandbox:
         found = subprocess.run(["docker", "image", "inspect", self.image],
                                capture_output=True).returncode == 0
         if not found:
-            if not build_if_missing:
-                raise RuntimeError(f"Docker image {self.image} not found.")
-            print(f"Building sandbox image {self.image} (first time only, ~1-2 min)...")
-            # --network host only lets the build download libraries; the
-            # containers that run the LLM's code still get --network none.
-            subprocess.run(["docker", "build", "--network", "host", "-t", self.image,
-                            str(PROJECT_ROOT / "sandbox")], check=True)
+            raise RuntimeError(f"Sandbox image {self.image} not found. "
+                               f"Build it first with:  bash run_all.sh")
 
     # ------------------------------------------------------------------
     def run(self, code, data_dir, attempt_dir):

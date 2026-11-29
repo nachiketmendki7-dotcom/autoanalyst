@@ -4,8 +4,9 @@
 # Every agent run is saved here; too big and too many for git
 runs/
 
-# Download cache for the benchmark datasets
+# Download caches (benchmark datasets, sandbox libraries)
 eval/raw/
+sandbox/wheels/
 
 __pycache__/
 *.pyc

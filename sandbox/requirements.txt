@@ -1,5 +1,11 @@
+# Exact versions of every library in the sandbox (including the libraries
+# they depend on), so every build is identical.
 numpy==2.1.3
 pandas==2.2.3
 scipy==1.14.1
 scikit-learn==1.6.1
 joblib==1.4.2
+python-dateutil==4.0.0
+pytz==2026.6
+tzdata==2026.6
+threadpoolctl==3.8.0
