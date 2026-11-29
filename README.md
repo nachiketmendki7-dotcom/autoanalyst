@@ -88,7 +88,28 @@ RandomizedSearchCV and 5-fold cross-validation; the best is scored on the test s
 | diamonds      | regression     | R²       | HistGradientBoosting |        0.970 |
 | housing       | regression     | R²       | HistGradientBoosting |        0.838 |
 
-**Agent results:** `results/<model>/summary.md`.
+**Agent results** (Gemini 3.5 Flash-Lite, free tier; full details in
+`results/gemini-flash-lite/summary.md` and the generated code and reports in `results/run_details/`):
+
+- **Success rate:** 100% (12/12 datasets produced valid predictions)
+- **Score vs tuned baselines:** 2 better, 6 about equal (within 0.01), 4 worse; average difference −0.001
+- **Cost per run:** $0.0055 on average at list price (3,667 input + 1,745 output tokens); $0 actual on the free tier
+- **Time per run:** 17 s on average
+
+| Dataset       | Metric   | Tuned baseline   | Agent   | Difference   | Attempts   | Cost (US$)   |
+|:--------------|:---------|:-----------------|:--------|:-------------|:-----------|:-------------|
+| iris          | macro F1 | 1.000            | 0.933   | -0.067       | 1          | 0.0050       |
+| wine          | macro F1 | 0.971            | 0.971   | +0.000       | 1          | 0.0052       |
+| breast_cancer | macro F1 | 0.962            | 0.962   | +0.000       | 1          | 0.0059       |
+| digits        | macro F1 | 0.969            | 0.972   | +0.003       | 1          | 0.0065       |
+| titanic       | macro F1 | 0.818            | 0.792   | -0.026       | 1          | 0.0058       |
+| penguins      | macro F1 | 0.983            | 1.000   | +0.017       | 1          | 0.0050       |
+| taxis_payment | macro F1 | 0.566            | 0.554   | -0.012       | 1          | 0.0061       |
+| diabetes      | R²       | 0.453            | 0.456   | +0.003       | 1          | 0.0055       |
+| tips          | R²       | 0.337            | 0.439   | +0.102       | 1          | 0.0051       |
+| mpg           | R²       | 0.897            | 0.897   | -0.000       | 1          | 0.0050       |
+| diamonds      | R²       | 0.970            | 0.963   | -0.007       | 1          | 0.0050       |
+| housing       | R²       | 0.838            | 0.817   | -0.021       | 1          | 0.0055       |
 
 ## Swap the LLM
 
