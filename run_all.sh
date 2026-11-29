@@ -14,7 +14,8 @@ echo "== 1/4 Installing libraries =="
 pip install -q -r requirements.txt
 
 echo "== 2/4 Building the Docker sandbox image =="
-docker build -q -t autoanalyst-sandbox:latest sandbox/
+# --network host: lets the BUILD download the libraries (running code still gets no network)
+docker build --network host --progress=plain -t autoanalyst-sandbox:latest sandbox/
 
 echo "== 3/4 Running the tests =="
 python -m pytest -q

@@ -74,7 +74,9 @@ class DockerSandbox:
             if not build_if_missing:
                 raise RuntimeError(f"Docker image {self.image} not found.")
             print(f"Building sandbox image {self.image} (first time only, ~1-2 min)...")
-            subprocess.run(["docker", "build", "-t", self.image,
+            # --network host only lets the build download libraries; the
+            # containers that run the LLM's code still get --network none.
+            subprocess.run(["docker", "build", "--network", "host", "-t", self.image,
                             str(PROJECT_ROOT / "sandbox")], check=True)
 
     # ------------------------------------------------------------------
