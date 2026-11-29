@@ -73,8 +73,8 @@ def write_summary(out_dir, profile_name, max_attempts):
         "## Headline numbers",
         f"- **Success rate:** {runs['success'].mean():.0%} ({int(runs['success'].sum())}/{n}) "
         f"produced valid predictions within the {max_attempts}-attempt limit",
-        f"- **First-try success:** {runs['first_try_success'].mean():.0%} "
-        f"(the rest needed the auto-retry to fix an error)",
+        f"- **First-try success:** {runs['first_try_success'].mean():.0%}; "
+        f"{int((runs['attempts_used'] > 1).sum())} of {n} runs needed the auto-retry to fix an error",
         f"- **Score vs tuned baseline:** {int((diffs > 0.01).sum())} better, "
         f"{int((diffs.abs() <= 0.01).sum())} about equal (within 0.01), "
         f"{int((diffs < -0.01).sum())} worse; average difference {diffs.mean():+.3f}",

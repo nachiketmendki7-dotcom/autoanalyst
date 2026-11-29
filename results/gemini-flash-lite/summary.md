@@ -4,7 +4,7 @@
 
 ## Headline numbers
 - **Success rate:** 100% (12/12) produced valid predictions within the 4-attempt limit
-- **First-try success:** 100% (the rest needed the auto-retry to fix an error)
+- **First-try success:** 100%; 0 of 12 runs needed the auto-retry to fix an error
 - **Score vs tuned baseline:** 2 better, 6 about equal (within 0.01), 4 worse; average difference -0.001
 - **Cost per run (list price):** average $0.0055, total $0.0656 (actual spend on the free tier: $0)
 - **Tokens per run:** average 3,667 in, 1,745 out
