@@ -1,0 +1,98 @@
+== 1/4 Installing libraries ==
+== 2/4 Building the Docker sandbox image ==
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 910B 0.0s done
+#1 DONE 0.0s
+
+#2 [auth] library/python:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.6s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#5 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.1s done
+#5 ...
+
+#6 [internal] load build context
+#6 transferring context: 84.08MB 0.2s done
+#6 DONE 0.2s
+
+#5 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 1.05MB / 12.12MB 0.2s
+#5 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 0.2s done
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0B / 29.84MB 0.2s
+#5 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.3s done
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 22.02MB / 29.84MB 0.3s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.5s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.5s done
+#5 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+#5 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.5s done
+#5 DONE 1.0s
+
+#5 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0.1s done
+#5 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+#5 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 0.2s done
+#5 DONE 1.3s
+
+#5 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 0.0s done
+#5 DONE 1.3s
+
+#7 [2/6] COPY requirements.txt /tmp/requirements.txt
+#7 DONE 5.6s
+
+#8 [3/6] COPY wheels/ /tmp/wheels/
+#8 DONE 0.4s
+
+#9 [4/6] RUN pip install --no-cache-dir --no-index --find-links /tmp/wheels -r /tmp/requirements.txt     && rm -rf /tmp/wheels /tmp/requirements.txt
+#9 1.042 Looking in links: /tmp/wheels
+#9 1.047 Processing /tmp/wheels/numpy-2.1.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r /tmp/requirements.txt (line 3))
+#9 1.068 Processing /tmp/wheels/pandas-2.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r /tmp/requirements.txt (line 4))
+#9 1.100 Processing /tmp/wheels/scipy-1.14.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r /tmp/requirements.txt (line 5))
+#9 1.134 Processing /tmp/wheels/scikit_learn-1.6.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r /tmp/requirements.txt (line 6))
+#9 1.151 Processing /tmp/wheels/joblib-1.4.2-py3-none-any.whl (from -r /tmp/requirements.txt (line 7))
+#9 1.154 Processing /tmp/wheels/python_dateutil-4.0.0-py3-none-any.whl (from -r /tmp/requirements.txt (line 8))
+#9 1.156 Processing /tmp/wheels/pytz-2026.6-py2.py3-none-any.whl (from -r /tmp/requirements.txt (line 9))
+#9 1.160 Processing /tmp/wheels/tzdata-2026.6-py2.py3-none-any.whl (from -r /tmp/requirements.txt (line 10))
+#9 1.163 Processing /tmp/wheels/threadpoolctl-3.8.0-py3-none-any.whl (from -r /tmp/requirements.txt (line 11))
+#9 1.213 Installing collected packages: pytz, tzdata, threadpoolctl, numpy, joblib, scipy, python-dateutil, scikit-learn, pandas
+#9 9.686 Successfully installed joblib-1.4.2 numpy-2.1.3 pandas-2.2.3 python-dateutil-4.0.0 pytz-2026.6 scikit-learn-1.6.1 scipy-1.14.1 threadpoolctl-3.8.0 tzdata-2026.6
+#9 9.687 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 DONE 11.5s
+
+#10 [5/6] RUN useradd --uid 1000 --create-home --shell /usr/sbin/nologin sandbox     && mkdir -p /work /data /output     && chown sandbox:sandbox /output
+#10 DONE 0.2s
+
+#11 [6/6] WORKDIR /tmp
+#11 DONE 0.0s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 8.9s done
+#12 exporting manifest sha256:273fb4b9f41e8038dd1b26a2853bc43b4e035fdb4a3743021c51d858f72a06d9 done
+#12 exporting config sha256:74890d6d1aea8f64293aa35e59c1d1edf4efe02c49c6f32c180cd822cb8003b8 done
+#12 exporting attestation manifest sha256:c63e79c4dd2182f817838b095df7f8bce45fac3e31b16fc7cfbb84053a211884 done
+#12 exporting manifest list sha256:857947882446a0139b651734b37fde24146c8d580651a0306693b72f6f4f12df done
+#12 naming to docker.io/library/autoanalyst-sandbox:latest done
+#12 unpacking to docker.io/library/autoanalyst-sandbox:latest
+#12 unpacking to docker.io/library/autoanalyst-sandbox:latest 2.0s done
+#12 DONE 10.9s
+== 3/4 Running the tests ==
+.....................                                                    [100%]
+21 passed in 48.28s
+== 4/4 Evaluating the agent on all datasets (about 20-40 minutes) ==
+
+=== iris ===
+success=False attempts=0 test=None cost=$0 LLM API error: NotFoundError: Error code: 404 - [{'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}]
+
+Stopped: the LLM API is failing (quota or network). Run again later to continue.
+No completed runs yet: the LLM API failed. See the 'error' column in runs.csv.
