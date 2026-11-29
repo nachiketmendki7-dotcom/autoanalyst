@@ -1,0 +1,23 @@
+{
+  "run_name": "iris",
+  "run_dir": "/home/runner/work/autoanalyst/autoanalyst/runs/20261129-123548_iris",
+  "target": "species",
+  "task": "classification",
+  "metric": "macro F1",
+  "model": "gemini-3.8-flash",
+  "profile": "Rows: 120, columns: 5\nTarget 'species' (classification): class counts {'setosa': 40, 'virginica': 40, 'versicolor': 40}\n\ncolumn | type | missing % | distinct values | summary\nsepal length (cm) | float64 | 0.0 | 33 | min=4.3, max=7.9, mean=5.842\nsepal width (cm) | float64 | 0.0 | 22 | min=2, max=4.4, mean=3.048\npetal length (cm) | float64 | 0.0 | 40 | min=1.1, max=6.9, mean=3.77\npetal width (cm) | float64 | 0.0 | 22 | min=0.1, max=2.5, mean=1.205\nspecies | object | 0.0 | 3 | most common: {'setosa': 40, 'virginica': 40, 'versicolor': 40}",
+  "attempts": [],
+  "success": false,
+  "error": "LLM API error: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]",
+  "cv_score": null,
+  "report": null,
+  "attempts_used": 0,
+  "first_try_success": false,
+  "llm": {
+    "llm_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0
+  },
+  "seconds": 928.5
+}
