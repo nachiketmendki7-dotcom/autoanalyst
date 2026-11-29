@@ -1,0 +1,13 @@
+dataset,task,target,rows,features,train_rows,test_rows,missing_cells_pct
+iris,classification,species,150,4,120,30,0.0
+wine,classification,cultivar,178,13,142,36,0.0
+breast_cancer,classification,diagnosis,569,30,455,114,0.0
+digits,classification,digit,1797,64,1437,360,0.0
+titanic,classification,survived,891,13,712,179,6.97
+penguins,classification,species,344,6,275,69,0.79
+taxis_payment,classification,payment,6389,11,5111,1278,0.24
+diabetes,regression,disease_progression,442,10,353,89,0.0
+tips,regression,tip,244,6,195,49,0.0
+mpg,regression,mpg,398,8,318,80,0.17
+diamonds,regression,price,5000,9,4000,1000,0.0
+housing,regression,median_house_value,20640,9,16512,4128,0.1

@@ -1,0 +1,13 @@
+dataset,task,metric,baseline_model,baseline_cv_score,baseline_test_score,baseline_seconds
+iris,classification,macro F1,LogisticRegression,0.9663,1.0,8.1
+wine,classification,macro F1,LogisticRegression,0.9796,0.971,8.7
+breast_cancer,classification,macro F1,LogisticRegression,0.9716,0.9619,15.5
+digits,classification,macro F1,RandomForest,0.9748,0.9689,65.8
+titanic,classification,macro F1,HistGradientBoosting,0.817,0.8176,19.7
+penguins,classification,macro F1,LogisticRegression,0.9969,0.9829,9.9
+taxis_payment,classification,macro F1,HistGradientBoosting,0.5513,0.5659,52.1
+diabetes,regression,R²,Ridge,0.4805,0.453,6.7
+tips,regression,R²,RandomForest,0.3774,0.337,5.1
+mpg,regression,R²,HistGradientBoosting,0.857,0.8973,6.3
+diamonds,regression,R²,HistGradientBoosting,0.9742,0.9696,33.8
+housing,regression,R²,HistGradientBoosting,0.8312,0.8382,166.1
