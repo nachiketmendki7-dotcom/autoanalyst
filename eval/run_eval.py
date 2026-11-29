@@ -9,6 +9,7 @@ If it stops halfway (e.g. the free daily quota runs out), run the same command
 again later: datasets that are already done are skipped.
 """
 import argparse
+import sys
 from datetime import datetime
 
 import pandas as pd
@@ -44,6 +45,11 @@ def write_summary(out_dir, profile_name, max_attempts):
     """Turn runs.csv into summary.md: score vs baseline, success rate, cost per run."""
     runs = pd.read_csv(out_dir / "runs.csv")
     runs = runs[~runs["api_error"]]  # API outages say nothing about the agent
+    if runs.empty:
+        message = "No completed runs yet: the LLM API failed. See the 'error' column in runs.csv."
+        (out_dir / "summary.md").write_text(message + "\n", encoding="utf-8")
+        print(message)
+        return
     base = pd.read_csv(PROJECT_ROOT / "results" / "baselines.csv").set_index("dataset")
     table = []
     for _, r in runs.iterrows():
@@ -103,6 +109,7 @@ def main():
         done = set(prev.loc[~prev["api_error"], "dataset"])
     chosen = DATASETS if args.datasets == "all" else [BY_NAME[n.strip()] for n in args.datasets.split(",")]
 
+    stopped_early = False
     for d in chosen:
         if d["name"] in done:
             print(f"skip {d['name']} (already done)")
@@ -114,9 +121,12 @@ def main():
         pd.DataFrame([row]).to_csv(runs_csv, mode="a", header=not runs_csv.exists(), index=False)
         if row["api_error"]:
             print("\nStopped: the LLM API is failing (quota or network). Run again later to continue.")
+            stopped_early = True
             break
 
     write_summary(out_dir, profile_name, config["agent"]["max_attempts"])
+    if stopped_early:
+        sys.exit(1)  # tell the caller the evaluation is incomplete
 
 
 if __name__ == "__main__":

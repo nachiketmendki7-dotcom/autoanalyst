@@ -30,6 +30,10 @@ flowchart LR
    streamlit run app.py      # the web app
    ```
 
+Or let GitHub run it: add your key as the repository secret `GEMINI_API_KEY`
+(**Settings → Secrets and variables → Actions**), then run the **Evaluate AutoAnalyst**
+workflow from the **Actions** tab. Results are saved to `results/`.
+
 ## Files
 
 | File | What it does |

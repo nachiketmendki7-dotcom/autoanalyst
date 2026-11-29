@@ -1,0 +1,75 @@
+name: Evaluate AutoAnalyst
+
+# Runs everything on GitHub's servers: installs the libraries, builds the
+# Docker sandbox, runs the tests, evaluates the agent on all 12 datasets,
+# and saves the results into results/.
+# Needs one repository secret: GEMINI_API_KEY
+# (Settings > Secrets and variables > Actions > New repository secret).
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Model profile from config.yaml"
+        default: "gemini-flash"
+  push:
+    branches: [main]
+    paths-ignore: ["results/**", "**.md"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: evaluate
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check the API key is set
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::Add the GEMINI_API_KEY secret (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+
+      - name: Install, build the sandbox, test and evaluate
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          touch .env
+          mkdir -p results
+          set -o pipefail
+          bash run_all.sh --model "${{ github.event.inputs.model || 'gemini-flash' }}" 2>&1 | tee results/last_run_log.txt
+
+      - name: Keep the details of each run (code, report, attempts)
+        if: always()
+        run: |
+          for d in runs/*/; do
+            [ -f "$d/run.json" ] || continue
+            dest="results/run_details/$(basename "$d")"
+            mkdir -p "$dest"
+            cp "$d/run.json" "$dest/"
+            [ -f "$d/report.md" ] && cp "$d/report.md" "$dest/"
+            [ -f "$d/final_code.py" ] && cp "$d/final_code.py" "$dest/"
+          done
+          true
+
+      - name: Save results to the repository
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/
+          git commit -m "Add evaluation results" || { echo "Nothing new to save"; exit 0; }
+          git pull --rebase origin main
+          git push
