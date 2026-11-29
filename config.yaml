@@ -35,7 +35,7 @@ llm:
   temperature: 0.2                   # low = more consistent code
   max_output_tokens: 16000
   min_seconds_between_calls: 4       # stay under free-tier requests-per-minute
-  max_rate_limit_retries: 5          # wait and retry when the API says "too many requests"
+  max_rate_limit_retries: 8          # wait and retry when the API is busy ("too many requests", "high demand")
 
 sandbox:                             # the locked-down Docker container
   image: autoanalyst-sandbox:latest
