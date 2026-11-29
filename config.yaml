@@ -5,24 +5,24 @@ active_model: gemini-flash
 
 # Every provider below accepts the same "OpenAI-compatible" API, so swapping
 # the model is just changing `active_model` (or `--model` on the command line).
-# Prices are the paid list price in US$ per 1 million tokens (checked 21 Nov 2026).
+# Prices are the paid list price in US$ per 1 million tokens (checked Nov 2026).
 # On the free tier you pay $0; the price is used to report "cost per run".
 models:
   gemini-flash:
     base_url: https://generativelanguage.googleapis.com/v1beta/openai/
-    model: gemini-2.5-flash
+    model: gemini-3.8-flash
     api_key_env: GEMINI_API_KEY      # the key itself goes in the .env file
     reasoning_effort: low            # cap the model's "thinking" (faster, cheaper)
-    price_input_per_1m: 0.30
-    price_output_per_1m: 2.50
+    price_input_per_1m: 0.75
+    price_output_per_1m: 3.75
 
   gemini-flash-lite:
     base_url: https://generativelanguage.googleapis.com/v1beta/openai/
-    model: gemini-2.5-flash-lite
+    model: gemini-3.5-flash-lite
     api_key_env: GEMINI_API_KEY
     reasoning_effort: low
-    price_input_per_1m: 0.10
-    price_output_per_1m: 0.40
+    price_input_per_1m: 0.30
+    price_output_per_1m: 2.50
 
   groq-llama:                        # a second provider, also with a free tier
     base_url: https://api.groq.com/openai/v1
