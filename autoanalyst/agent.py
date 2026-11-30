@@ -39,6 +39,14 @@ def extract_code(reply):
     return reply.strip() + "\n"
 
 
+def _tail(text, chars=800):
+    """The end of an error log, starting at a whole line."""
+    if len(text) <= chars:
+        return text
+    cut = text[-chars:]
+    return cut[cut.find("\n") + 1:] if "\n" in cut else cut
+
+
 def parse_cv_score(stdout):
     """Find the line 'CV_SCORE: 0.87' that the script prints."""
     found = re.findall(r"CV_SCORE:\s*([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)", stdout)
@@ -101,7 +109,7 @@ class AutoAnalyst:
             summary["attempts"].append({
                 "attempt": attempt, "ok": not problems, "problems": problems, "code": code,
                 "seconds": result.seconds, "timed_out": result.timed_out,
-                "error_tail": (result.stderr or result.stdout)[-800:] if problems else ""})
+                "error_tail": _tail(result.stderr or result.stdout) if problems else ""})
 
             if not problems:
                 final = (code, result, attempt_dir)
