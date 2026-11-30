@@ -27,7 +27,7 @@ flowchart LR
    ```bash
    cp .env.example .env      # open .env and paste your key
    bash run_all.sh           # installs, builds the sandbox, tests, evaluates all 12 datasets
-   streamlit run app.py      # the web app
+   bash run_app.sh           # the web app (builds the sandbox on first use)
    ```
 
 Or let GitHub run it: add your key as the repository secret `GEMINI_API_KEY`
