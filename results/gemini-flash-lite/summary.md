@@ -1,6 +1,6 @@
 # AutoAnalyst evaluation: gemini-flash-lite (gemini-3.5-flash-lite)
 
-29 Nov 2026. 12 public datasets. Agent and baselines use the same train/test split; the agent never sees the test answers. Classification is scored with macro F1 and regression with R² (higher is better).
+30 Nov 2026. 12 public datasets. Agent and baselines use the same train/test split; the agent never sees the test answers. Classification is scored with macro F1 and regression with R² (higher is better).
 
 ## Headline numbers
 - **Success rate:** 100% (12/12) produced valid predictions within the 4-attempt limit

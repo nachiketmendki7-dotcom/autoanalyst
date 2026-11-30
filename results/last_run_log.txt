@@ -4,13 +4,16 @@
 
 #1 [internal] load build definition from Dockerfile
 #1 transferring dockerfile: 910B done
-#1 DONE 0.4s
+#1 DONE 0.0s
 
-#2 [auth] library/python:pull token for registry-1.docker.io
-#2 DONE 0.0s
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 ...
 
-#3 [internal] load metadata for docker.io/library/python:3.12-slim
-#3 DONE 0.6s
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.8s
 
 #4 [internal] load .dockerignore
 #4 transferring context: 2B done
@@ -18,27 +21,29 @@
 
 #5 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
 #5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
-#5 DONE 0.1s
+#5 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.1s done
+#5 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 5.24MB / 12.12MB 0.2s
+#5 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0B / 1.29MB 0.2s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0B / 29.84MB 0.2s
+#5 ...
 
 #6 [internal] load build context
 #6 transferring context: 84.08MB 0.3s done
 #6 DONE 0.4s
 
 #5 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.3s
+#5 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 0.3s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.3s
 #5 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.4s done
 #5 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 0.4s done
 #5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.4s done
-#5 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.0s done
 #5 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
-#5 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.5s done
-#5 DONE 1.0s
-
-#5 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
-#5 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6
-#5 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0.5s done
+#5 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.9s done
 #5 DONE 1.4s
 
 #5 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0.1s done
 #5 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
 #5 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 0.3s done
 #5 DONE 1.8s
@@ -48,91 +53,67 @@
 #5 DONE 1.8s
 
 #7 [2/6] COPY requirements.txt /tmp/requirements.txt
-#7 DONE 6.0s
+#7 DONE 5.4s
 
 #8 [3/6] COPY wheels/ /tmp/wheels/
-#8 DONE 0.5s
+#8 DONE 0.4s
 
 #9 [4/6] RUN pip install --no-cache-dir --no-index --find-links /tmp/wheels -r /tmp/requirements.txt     && rm -rf /tmp/wheels /tmp/requirements.txt
-#9 1.132 Looking in links: /tmp/wheels
-#9 1.138 Processing /tmp/wheels/numpy-2.1.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r /tmp/requirements.txt (line 3))
-#9 1.162 Processing /tmp/wheels/pandas-2.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r /tmp/requirements.txt (line 4))
-#9 1.200 Processing /tmp/wheels/scipy-1.14.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r /tmp/requirements.txt (line 5))
-#9 1.240 Processing /tmp/wheels/scikit_learn-1.6.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r /tmp/requirements.txt (line 6))
-#9 1.260 Processing /tmp/wheels/joblib-1.4.2-py3-none-any.whl (from -r /tmp/requirements.txt (line 7))
-#9 1.262 Processing /tmp/wheels/python_dateutil-4.0.0-py3-none-any.whl (from -r /tmp/requirements.txt (line 8))
-#9 1.264 Processing /tmp/wheels/pytz-2026.6-py2.py3-none-any.whl (from -r /tmp/requirements.txt (line 9))
-#9 1.269 Processing /tmp/wheels/tzdata-2026.6-py2.py3-none-any.whl (from -r /tmp/requirements.txt (line 10))
-#9 1.272 Processing /tmp/wheels/threadpoolctl-3.8.0-py3-none-any.whl (from -r /tmp/requirements.txt (line 11))
-#9 1.335 Installing collected packages: pytz, tzdata, threadpoolctl, numpy, joblib, scipy, python-dateutil, scikit-learn, pandas
-#9 10.55 Successfully installed joblib-1.4.2 numpy-2.1.3 pandas-2.2.3 python-dateutil-4.0.0 pytz-2026.6 scikit-learn-1.6.1 scipy-1.14.1 threadpoolctl-3.8.0 tzdata-2026.6
-#9 10.55 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
-#9 DONE 12.9s
+#9 1.427 Looking in links: /tmp/wheels
+#9 1.435 Processing /tmp/wheels/numpy-2.1.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r /tmp/requirements.txt (line 3))
+#9 1.460 Processing /tmp/wheels/pandas-2.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r /tmp/requirements.txt (line 4))
+#9 1.498 Processing /tmp/wheels/scipy-1.14.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r /tmp/requirements.txt (line 5))
+#9 1.538 Processing /tmp/wheels/scikit_learn-1.6.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r /tmp/requirements.txt (line 6))
+#9 1.558 Processing /tmp/wheels/joblib-1.4.2-py3-none-any.whl (from -r /tmp/requirements.txt (line 7))
+#9 1.560 Processing /tmp/wheels/python_dateutil-4.0.0-py3-none-any.whl (from -r /tmp/requirements.txt (line 8))
+#9 1.562 Processing /tmp/wheels/pytz-2026.6-py2.py3-none-any.whl (from -r /tmp/requirements.txt (line 9))
+#9 1.566 Processing /tmp/wheels/tzdata-2026.6-py2.py3-none-any.whl (from -r /tmp/requirements.txt (line 10))
+#9 1.570 Processing /tmp/wheels/threadpoolctl-3.8.0-py3-none-any.whl (from -r /tmp/requirements.txt (line 11))
+#9 1.633 Installing collected packages: pytz, tzdata, threadpoolctl, numpy, joblib, scipy, python-dateutil, scikit-learn, pandas
+#9 10.64 Successfully installed joblib-1.4.2 numpy-2.1.3 pandas-2.2.3 python-dateutil-4.0.0 pytz-2026.6 scikit-learn-1.6.1 scipy-1.14.1 threadpoolctl-3.8.0 tzdata-2026.6
+#9 10.64 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 DONE 12.6s
 
 #10 [5/6] RUN useradd --uid 1000 --create-home --shell /usr/sbin/nologin sandbox     && mkdir -p /work /data /output     && chown sandbox:sandbox /output
-#10 DONE 0.5s
+#10 DONE 0.2s
 
 #11 [6/6] WORKDIR /tmp
 #11 DONE 0.0s
 
 #12 exporting to image
 #12 exporting layers
-#12 exporting layers 11.0s done
-#12 exporting manifest sha256:3c3fe98b493b314d70b89e03541329cb0744b210742bf1db22fd540bb5ad4ba4 done
-#12 exporting config sha256:7761925a6d57f6742bfb92f8c876d3652b22197ffde365ad8f75ed690ea1fb2f done
-#12 exporting attestation manifest sha256:f1f600ccc0cb1c04680ebe8d60ff9bb24f971ea05b4d488d0c9a5cac56f975ef done
-#12 exporting manifest list sha256:753420a0af6c20ffef4619eb932cb7a5cd36f19e283324679bcdcaf926a9c440 done
+#12 exporting layers 10.9s done
+#12 exporting manifest sha256:5dc6568d85b4b2fbb4b08ba6e344d33a6a79441227541401ac9ba2fcf02d3c12 done
+#12 exporting config sha256:b2ed50fd4ceb2cfe53c3f3fadabbe9c9cfca5fcbd47d8a16bc32bcce51cfcf75 done
+#12 exporting attestation manifest sha256:989d5dc85d14c120acac974017a64f3c670454a429d0bda6695b4c5d92444431 done
+#12 exporting manifest list sha256:bdd0f0872fd5a0f225a319032317ee4294b86225d821c1b2632675690a08c791 done
 #12 naming to docker.io/library/autoanalyst-sandbox:latest done
 #12 unpacking to docker.io/library/autoanalyst-sandbox:latest
-#12 unpacking to docker.io/library/autoanalyst-sandbox:latest 2.4s done
-#12 DONE 13.4s
+#12 unpacking to docker.io/library/autoanalyst-sandbox:latest 2.2s done
+#12 DONE 13.2s
 == 3/4 Running the tests ==
 .....................                                                    [100%]
-21 passed in 51.58s
+21 passed in 49.96s
 == 4/4 Evaluating the agent on all datasets (about 20-40 minutes) ==
-
-=== iris ===
-success=True attempts=1 test=0.9333 cost=$0.004968 
-
-=== wine ===
-success=True attempts=1 test=0.971 cost=$0.005212 
-
-=== breast_cancer ===
-success=True attempts=1 test=0.9619 cost=$0.005937 
-
-=== digits ===
-success=True attempts=1 test=0.9716 cost=$0.006463 
-
-=== titanic ===
-success=True attempts=1 test=0.7918 cost=$0.005828 
-
-=== penguins ===
-success=True attempts=1 test=1.0 cost=$0.005019 
-
-=== taxis_payment ===
-success=True attempts=1 test=0.5542 cost=$0.006051 
-
-=== diabetes ===
-success=True attempts=1 test=0.4555 cost=$0.00553 
-
-=== tips ===
-success=True attempts=1 test=0.4387 cost=$0.005087 
-
-=== mpg ===
-success=True attempts=1 test=0.8971 cost=$0.004992 
-
-=== diamonds ===
-success=True attempts=1 test=0.9631 cost=$0.005009 
-
-=== housing ===
-success=True attempts=1 test=0.8172 cost=$0.005462 
+skip iris (already done)
+skip wine (already done)
+skip breast_cancer (already done)
+skip digits (already done)
+skip titanic (already done)
+skip penguins (already done)
+skip taxis_payment (already done)
+skip diabetes (already done)
+skip tips (already done)
+skip mpg (already done)
+skip diamonds (already done)
+skip housing (already done)
 # AutoAnalyst evaluation: gemini-flash-lite (gemini-3.5-flash-lite)
 
-29 Nov 2026. 12 public datasets. Agent and baselines use the same train/test split; the agent never sees the test answers. Classification is scored with macro F1 and regression with R² (higher is better).
+30 Nov 2026. 12 public datasets. Agent and baselines use the same train/test split; the agent never sees the test answers. Classification is scored with macro F1 and regression with R² (higher is better).
 
 ## Headline numbers
 - **Success rate:** 100% (12/12) produced valid predictions within the 4-attempt limit
-- **First-try success:** 100% (the rest needed the auto-retry to fix an error)
+- **First-try success:** 100%; 0 of 12 runs needed the auto-retry to fix an error
 - **Score vs tuned baseline:** 2 better, 6 about equal (within 0.01), 4 worse; average difference -0.001
 - **Cost per run (list price):** average $0.0055, total $0.0656 (actual spend on the free tier: $0)
 - **Tokens per run:** average 3,667 in, 1,745 out
